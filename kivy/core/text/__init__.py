@@ -557,16 +557,17 @@ class LabelBase(object):
         elif fontname in fontscache:
             options['font_name_r'] = fontscache[fontname]
         else:
-            filename = resource_find(fontname)
-            if not filename and not fontname.endswith('.ttf'):
-                fontname = '{}.ttf'.format(fontname)
-                filename = resource_find(fontname)
+            lookup_name = fontname
+            filename = resource_find(lookup_name)
+            if not filename and not lookup_name.endswith('.ttf'):
+                lookup_name = '{}.ttf'.format(lookup_name)
+                filename = resource_find(lookup_name)
 
             if filename is None:
                 # XXX for compatibility, check directly in the data dir
-                filename = pep8_fn = os.path.join(kivy_data_dir, fontname)
+                filename = pep8_fn = os.path.join(kivy_data_dir, lookup_name)
                 if not os.path.exists(pep8_fn) or not os.path.isfile(pep8_fn):
-                    raise IOError('Label: File %r not found' % fontname)
+                    raise IOError('Label: File %r not found' % lookup_name)
             fontscache[fontname] = filename
             options['font_name_r'] = filename
 
